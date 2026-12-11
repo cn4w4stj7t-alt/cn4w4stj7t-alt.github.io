@@ -5,19 +5,121 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>我的個人作品集</title>
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      max-width: 720px;
-      margin: 60px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      color: #1e293b;
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #71717a;
+      --border: #e4e4e7;
+      --accent: #18181b;
     }
-    h1 { color: #2563eb; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 40px 20px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header { padding: 60px 0; border-bottom: 1px solid var(--border); }
+    header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); max-width: 560px; font-size: 1.05rem; }
+    
+    .section { padding: 56px 0; }
+    .section-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 28px; }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease;
+    }
+    .card:hover { transform: translateY(-2px); }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: #f4f4f5;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+    .card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .card a:hover { text-decoration: underline; }
+    
+    footer {
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
   </style>
 </head>
 <body>
-  <h1>嗨！這是我的作品集網站</h1>
-  <p>網站已經成功上線囉，接下來準備放上我的作品！</p>
+  <div class="container">
+    <header>
+      <h1>嗨，我是 [你的名字]</h1>
+      <p>專注於將想法轉化為實用數位工具與設計，這裡收錄了我的精選專案與創作紀錄。</p>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">精選作品</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <span class="card-tag">App 設計 / 開發</span>
+            <h3>微光角落 App</h3>
+            <p>以極簡留白風格打造的日常記錄應用，專注於無壓力的視覺體驗與流暢操作。</p>
+          </div>
+          <a href="#">查看專案細節 →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-tag">AI 自動化工具</span>
+            <h3>每日信件智能助理</h3>
+            <p>整合 Google Apps Script 與 AI 模型，自動分類信件、生成摘要日報並草擬回覆。</p>
+          </div>
+          <a href="#">查看專案細節 →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-tag">專案三標籤</span>
+            <h3>第三個作品名稱</h3>
+            <p>在這裡簡短說明這個專案解決了什麼問題，以及你的核心貢獻與成果。</p>
+          </div>
+          <a href="#">查看專案細節 →</a>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 [你的名字]</span>
+      <span>聯絡信箱：your.email@example.com</span>
+    </footer>
+  </div>
 </body>
 </html>
